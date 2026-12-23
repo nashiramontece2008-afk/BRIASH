@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRIASH | Multicomercio</title>
+<style>
+:root{--pink:#d77f89;--pink2:#f7e5e4;--pale:#fff9f7;--ink:#241b1b;--muted:#786c6a;--line:#eadbd8;--gold:#b38a48}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fffdfc;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:13px}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.topbar{height:35px;background:linear-gradient(90deg,#f4d8d8,#f9e8e6);display:flex;align-items:center;justify-content:space-between;padding:0 4%;font-size:10px;color:#493a39}
+.topbar span{display:flex;align-items:center;gap:8px}.topbar .sep{height:16px;width:1px;background:#d6bdbc}
+.header{display:grid;grid-template-columns:220px minmax(220px,1fr) 250px;gap:24px;align-items:center;padding:22px 4% 16px;border-bottom:1px solid #f2e7e4}
+.logo{text-align:center;letter-spacing:7px;font-family:Georgia,serif;font-size:34px;line-height:1}.logo small{display:block;font:10px Arial;letter-spacing:4px;color:var(--gold);margin-top:5px}.logo .crown{display:block;font-size:20px;letter-spacing:0;color:var(--gold);margin-bottom:1px}
+.search{display:flex;height:39px;border:1px solid #e4d6d3;border-radius:8px;overflow:hidden}.search input{border:0;outline:0;padding:0 16px;flex:1;min-width:0;background:#fff}.search button{border:0;background:var(--pink);color:white;width:45px;font-size:18px}
+.header-actions{display:flex;justify-content:flex-end;gap:24px}.action{display:flex;align-items:center;gap:9px;font-size:12px;white-space:nowrap}.action .ico{font-size:25px}.cart-count{background:var(--pink);color:white;border-radius:50%;font-size:10px;padding:3px 6px;margin-left:-16px;margin-top:-20px}
+nav{display:flex;justify-content:space-evenly;gap:10px;padding:13px 3%;background:#fff8f6;border-bottom:1px solid #f0e3e0;font-size:11px}
+nav a:hover{color:var(--pink)}
+main{max-width:1500px;margin:auto;padding:18px 4% 0}.crumb{font-size:11px;color:var(--muted);margin:0 0 18px}.page-heading h1{font: bold 26px Georgia,serif;margin:0 0 6px}.page-heading p{margin:0;color:#796765;font-size:11px}
+.benefits{display:flex;justify-content:space-between;gap:15px;padding:20px 10px;color:#342c2b;font-size:11px}.benefits span{display:flex;align-items:center;gap:10px}.benefits b{font-size:21px;color:#d99aa1;font-weight:normal}
+.shop-layout{display:grid;grid-template-columns:145px minmax(0,1fr) 250px;gap:18px;align-items:start}.shop-layout.without-filters{grid-template-columns:minmax(0,1fr) 250px}
+.filters{background:#fbf1ef;border-radius:12px;padding:17px 13px;min-height:510px}.filters h3{font-size:11px;margin:0 0 20px}.filter-group{padding:0 0 16px;margin-bottom:16px;border-bottom:1px solid #f0e1df}.filter-group h4{font-size:11px;margin:0 0 10px;display:flex;justify-content:space-between}.filter-group label{display:flex;align-items:center;gap:6px;margin:8px 0;font-size:11px;color:#504443}.filter-group input[type=checkbox]{accent-color:var(--pink)}.price-range{width:100%;accent-color:var(--pink)}.price-labels{display:flex;justify-content:space-between;margin-top:9px}
+.catalog-head{display:flex;justify-content:space-between;align-items:center;margin:4px 0 10px;font-size:11px}.catalog-head label{display:flex;align-items:center;gap:8px}.catalog-head select{padding:6px 9px;border:1px solid var(--line);border-radius:5px;background:white;color:#554947}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.product{border:1px solid #f0e4e1;border-radius:10px;overflow:hidden;background:white;min-width:0;position:relative}.product-img{height:132px;background:#f5ece8;overflow:hidden;display:flex;align-items:center;justify-content:center}.product-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}.product:hover .product-img img{transform:scale(1.04)}.ribbon{position:absolute;top:0;left:0;background:#d77f89;color:white;font-size:10px;padding:6px 10px;border-radius:0 0 8px 0}.product-info{padding:9px 9px 10px}.product h3{font-size:11px;margin:0 0 4px}.product p{font-size:10px;color:#746866;margin:0;min-height:25px;line-height:1.35}.price{font-weight:bold;font-size:13px;margin:8px 0}.add{width:100%;border:0;border-radius:5px;background:var(--pink);color:white;padding:7px 6px;font-size:10px}.add:hover,.checkout:hover{background:#c46c77}
+.cart-panel{background:#fbf1ef;border-radius:12px;padding:16px 13px;position:sticky;top:10px}.cart-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:bold;font-size:11px}.cart-title button{border:0;background:none;color:var(--pink);text-decoration:underline;font-size:10px}.cart-item{display:grid;grid-template-columns:64px 1fr 15px;gap:9px;padding:10px 0;border-bottom:1px solid #eadbd8}.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:6px}.cart-item h4{font-size:10px;font-weight:normal;margin:4px 0 6px}.cart-item strong{font-size:11px}.qty{display:flex;align-items:center;gap:5px;margin-top:7px}.qty input{width:35px;border:1px solid var(--line);background:#fff;border-radius:4px;padding:4px;text-align:center}.remove{border:0;background:none;color:#c77881;font-size:16px;padding:0}.totals{padding:12px 0 8px;font-size:11px}.totals div{display:flex;justify-content:space-between;margin:8px 0}.totals .grand{font-size:14px;margin-top:18px}.checkout,.continue{width:100%;padding:9px;border-radius:6px;margin-top:7px}.checkout{border:0;background:var(--pink);color:white}.continue{border:1px solid #dba2a8;color:#c67882;background:transparent}.payment{margin-top:20px;padding:14px 10px;background:#fff9f7;border-radius:10px}.payment h3{text-align:center;font-size:11px;margin:0 0 12px}.payment p{margin:9px 0;font-size:10px;line-height:1.45}.payment b{font-size:11px}.payment .cards{text-align:center;font-size:15px;letter-spacing:2px;color:#426b9d}
+.howto{margin:52px -1% 18px;background:linear-gradient(100deg,#f7e3e1,#fff2ef);border-radius:16px;padding:16px 24px 18px}.howto h2{font-size:13px;margin:0 0 5px}.howto>p{font-size:10px;margin:0;color:#74615f}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:16px}.step{text-align:center;font-size:10px;line-height:1.5}.step .big{font-size:30px;color:#c87882;margin-bottom:7px}.step b{display:block;font-size:11px;margin-bottom:3px}
+.checkout-section{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:25px;background:#fbf4f1;border-radius:15px;padding:20px 28px;margin:18px 0}.checkout-section h2{font-size:13px;margin:0 0 6px}.secure-note{font-size:10px;color:#7b6c69;margin-bottom:12px}.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 15px}.field label{display:block;font-size:10px;margin-bottom:5px}.field input,.field select,.field textarea{width:100%;border:1px solid #e7d8d5;background:white;border-radius:5px;padding:8px;font-size:10px;min-width:0}.field.full{grid-column:1/-1}.field textarea{height:48px;resize:vertical}.continue-row{display:flex;justify-content:flex-end}.continue-row button{background:var(--pink);color:white;border:0;border-radius:5px;padding:9px 20px;min-width:130px}.process h3{font-size:11px;margin:5px 0 15px}.process-item{display:flex;gap:10px;margin:13px 0;font-size:10px;line-height:1.4}.process-item span{background:#f1d8d7;color:#ad6a71;border-radius:50%;width:21px;height:21px;flex-shrink:0;display:grid;place-items:center;font-weight:bold}.process-item b{display:block}
+.service-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#fff8f6;padding:18px 4%;margin:15px 0 0;border-radius:10px}.service{display:flex;align-items:center;justify-content:center;gap:12px;border-right:1px solid #eadbd8}.service:last-child{border:0}.service .symbol{font-size:27px;color:#cf8089}.service b{display:block;font-size:10px}.service small{display:block;font-size:9px;margin-top:4px;color:#786b68}
+footer{background:#fffaf8;padding:25px 5% 0}.footer-grid{display:grid;grid-template-columns:1.1fr 1.2fr .8fr .9fr 1fr;gap:25px;padding-bottom:22px}.footer-logo{text-align:center;font-family:Georgia,serif;font-size:29px;letter-spacing:5px}.footer-logo small{display:block;font:9px Arial;letter-spacing:3px;color:var(--gold)}footer h3{font-size:11px;margin:0 0 10px}footer p,footer li{font-size:10px;line-height:1.7;color:#625856}footer ul{list-style:none;margin:0;padding:0}.subscribe{display:flex;margin:9px 0}.subscribe input{min-width:0;width:100%;border:1px solid var(--line);padding:8px;border-radius:5px 0 0 5px;font-size:10px}.subscribe button{border:0;background:var(--pink);color:white;padding:8px;border-radius:0 5px 5px 0;font-size:10px}.socials{font-size:18px;letter-spacing:8px;color:#bf7b83}.copyright{background:#f8e5e3;margin:0 -5.6%;padding:11px 5.6%;display:flex;justify-content:space-between;font-size:9px}
+.toast{position:fixed;right:20px;bottom:20px;background:#302626;color:white;padding:12px 18px;border-radius:8px;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translateY(0)}
+.empty{text-align:center;padding:30px;color:var(--muted);grid-column:1/-1}
+@media(max-width:1050px){.shop-layout{grid-template-columns:140px minmax(0,1fr)}.shop-layout.without-filters{grid-template-columns:minmax(0,1fr)}.header{grid-template-columns:170px 1fr 190px;gap:14px}.logo{font-size:28px}.shop-layout{grid-template-columns:140px minmax(0,1fr)}.cart-panel{grid-column:1/-1;position:static;display:grid;grid-template-columns:1fr 1fr;gap:12px}.cart-title{grid-column:1/-1}.cart-items{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cart-item{grid-template-columns:55px 1fr}.cart-item img{width:55px;height:55px}.cart-item .remove{grid-column:2;justify-self:end}.payment{margin-top:0}.footer-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.shop-layout,.shop-layout.without-filters{grid-template-columns:1fr}.topbar{padding:8px 12px;height:auto;gap:8px;flex-wrap:wrap;justify-content:center}.topbar .sep{display:none}.topbar span{font-size:9px}.header{grid-template-columns:1fr auto;padding:15px 14px;gap:12px}.logo{text-align:left;font-size:27px}.logo .crown{display:none}.search{grid-column:1/-1;grid-row:2}.header-actions{gap:12px}.action{font-size:0}.action .ico{font-size:22px}.cart-count{font-size:9px}.header-actions .action:first-child{display:none}nav{justify-content:flex-start;overflow-x:auto;white-space:nowrap;padding:13px 15px;gap:24px}main{padding:15px 12px 0}.page-heading h1{font-size:24px}.benefits{overflow-x:auto;justify-content:flex-start;padding:16px 0;gap:22px}.benefits span{white-space:nowrap}.shop-layout{grid-template-columns:1fr}.filters{min-height:0}.filters .filter-group{display:inline-block;vertical-align:top;width:48%;border:0}.filters h3{margin-bottom:12px}.catalog-head{margin-top:5px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-img{height:135px}.cart-panel{display:block}.cart-items{display:block}.cart-item{grid-template-columns:64px 1fr 15px}.cart-item img{width:64px;height:64px}.payment{margin-top:15px}.howto{margin:25px 0 14px;padding:15px}.steps{grid-template-columns:repeat(2,1fr)}.step:last-child{grid-column:1/-1}.checkout-section{grid-template-columns:1fr;padding:17px 14px;gap:18px}.form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field.full{grid-column:1/-1}.process{border-top:1px solid var(--line);padding-top:12px}.service-strip{grid-template-columns:repeat(2,1fr);padding:15px 8px}.service{border:0;justify-content:flex-start;padding:5px}.footer-grid{grid-template-columns:repeat(2,1fr);gap:20px}.footer-grid>div:first-child{grid-column:1/-1}.footer-logo{text-align:left}.copyright{gap:8px;flex-wrap:wrap;line-height:1.5}}
+@media(max-width:380px){.products{grid-template-columns:1fr 1fr}.product-img{height:110px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.footer-grid{grid-template-columns:1fr 1fr}.action .ico{font-size:20px}}
+
+.offer-ribbon{left:auto;right:0;background:#b78d53}
+.old-price{color:#9b8580;text-decoration:line-through;font-weight:normal}
+.qty button{width:22px;height:24px;border:1px solid var(--line);background:#fff;border-radius:4px;color:var(--ink)}
+.qty button:disabled{opacity:.4;cursor:not-allowed}
+.qty input{width:38px}
+.without-filters{grid-template-columns:minmax(0,1fr) 250px}
+.order-modal{position:fixed;inset:0;background:rgba(30,20,20,.55);z-index:100;display:grid;place-items:center;padding:18px}
+.order-modal-card{position:relative;width:min(100%,480px);max-height:90vh;overflow:auto;background:#fffdfc;border-radius:16px;padding:28px;box-shadow:0 18px 60px rgba(0,0,0,.2)}
+.order-modal-card h2{font: bold 24px Georgia,serif;margin:5px 0 10px}
+.order-modal-card p{line-height:1.5}
+.order-modal-card ul{padding-left:20px;line-height:1.7}
+.modal-heart{font-size:34px;color:var(--pink)}
+.modal-close{position:absolute;right:15px;top:12px;border:0;background:transparent;font-size:26px;color:var(--muted)}
+.modal-note{font-size:11px;color:var(--muted);background:#fff5f2;border-radius:8px;padding:10px}
+.modal-done{margin-top:8px}
+.product-img img{background:#f5ece8}
+@media(max-width:700px){.without-filters{grid-template-columns:1fr}}
+
+
+/* BRIASH refresh: boutique editorial look, distinct from the FanVerse layout */
+:root{--pink:#b96f7b;--pink2:#f4e3e3;--pale:#fffaf8;--ink:#30252b;--muted:#82727a;--line:#eadde0;--gold:#b69a70;--plum:#593d4d}
+body{background:#fffdfc;color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:14px}
+.topbar{height:auto;min-height:34px;background:var(--plum);color:#fff8f5;letter-spacing:.06em;font-size:10px;padding:9px 5%}
+.topbar .sep{background:#a98b9a}
+.header{position:relative;grid-template-columns:210px minmax(220px,1fr) 230px;gap:30px;padding:24px 5% 20px;background:#fffdfc;border-bottom:1px solid #f0e6e8}
+.logo{text-align:left;font-family:Georgia,serif;font-size:35px;letter-spacing:6px;color:var(--plum)}
+.logo .crown{display:inline-block;font-size:18px;margin-right:7px;color:var(--gold);vertical-align:middle}
+.logo small{font:9px Arial,sans-serif;letter-spacing:4px;color:var(--pink);margin-top:7px}
+.search{height:44px;border:1px solid #e9dce0;border-radius:30px;background:#fff;box-shadow:0 5px 18px rgba(77,48,61,.04)}
+.search input{padding:0 20px;background:transparent;font-size:12px}
+.search button{width:54px;background:var(--plum);font-size:20px}
+.header-actions{gap:22px}.action{font-size:11px;color:var(--plum);font-weight:600}.action .ico{font-size:22px}.cart-count{background:var(--gold);color:#fff}
+nav{position:sticky;top:0;z-index:20;justify-content:center;gap:clamp(14px,3vw,42px);padding:16px 3%;background:rgba(255,250,248,.96);backdrop-filter:blur(12px);border-bottom:1px solid #f0e5e7;font-size:10px;font-weight:700;letter-spacing:.13em}
+nav a{padding:4px 0;position:relative}nav a:hover{color:var(--pink)}nav a[aria-current="page"]:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;background:var(--gold)}
+main{max-width:1500px;padding:0 5%}.briash-hero{position:relative;isolation:isolate;overflow:hidden;min-height:310px;margin:28px 0 35px;padding:48px clamp(25px,5vw,72px);border-radius:22px;background:linear-gradient(110deg,#f6e8e7 0%,#f8eeeb 52%,#e8d8dd 100%);display:flex;align-items:center;justify-content:space-between;box-shadow:0 15px 40px rgba(86,52,67,.07)}
+.briash-hero:before{content:"";position:absolute;z-index:-1;width:390px;height:390px;border:1px solid rgba(185,111,123,.23);border-radius:50%;right:8%;top:-170px}.briash-hero:after{content:"";position:absolute;z-index:-1;width:250px;height:250px;border:1px solid rgba(185,111,123,.2);border-radius:50%;right:13%;bottom:-160px}
+.hero-copy{max-width:570px;position:relative;z-index:2}.hero-kicker{font-size:9px;letter-spacing:.2em;color:#986b77;font-weight:700}.hero-copy h1{font:normal clamp(34px,4.3vw,55px)/1.06 Georgia,serif;letter-spacing:-.035em;color:var(--plum);margin:17px 0 12px}.hero-copy h1 em{font-style:italic;color:var(--pink)}.hero-copy p{max-width:410px;color:#796a70;line-height:1.7;font-size:13px;margin:0 0 22px}.hero-cta{display:inline-flex;align-items:center;gap:25px;padding:13px 18px;background:var(--plum);color:white;border-radius:4px;font-size:9px;font-weight:700;letter-spacing:.14em;transition:.2s}.hero-cta:hover{background:var(--pink);transform:translateY(-2px)}.hero-cta span{font-size:17px}.hero-note{margin-top:18px;color:#806d75;font-size:10px}.hero-note span{color:var(--gold);font-size:15px;margin-right:6px}
+.hero-art{width:280px;height:240px;position:absolute;right:9%;top:50%;transform:translateY(-50%);display:grid;place-items:center}.hero-orbit{position:absolute;border:1px solid rgba(130,83,100,.3);border-radius:50%;transform:rotate(-25deg)}.orbit-one{width:225px;height:180px}.orbit-two{width:180px;height:225px;transform:rotate(35deg)}.hero-seal{width:145px;height:145px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#fffaf8,#e9d4d9);box-shadow:0 18px 40px rgba(82,48,65,.15);font:italic 92px Georgia,serif;color:var(--plum);border:1px solid rgba(255,255,255,.9)}.hero-seal span{font:20px Georgia;color:var(--gold);position:absolute;margin:80px 0 0 78px}.hero-sticker{position:absolute;padding:10px 13px;background:#fffaf8;color:var(--plum);font-size:8px;line-height:1.5;letter-spacing:.14em;text-align:center;box-shadow:0 7px 18px rgba(82,48,65,.1);transform:rotate(-8deg)}.sticker-top{top:12px;right:2px}.sticker-bottom{bottom:8px;left:5px;transform:rotate(7deg);background:var(--plum);color:#fff}
+.hero-side-label{position:absolute;right:20px;bottom:18px;writing-mode:vertical-rl;font-size:8px;letter-spacing:.2em;color:#94747f}
+.crumb{padding-top:3px;color:#9a858c}.page-heading h1{font:normal 32px Georgia,serif;color:var(--plum);margin-bottom:8px}.page-heading p{font-size:12px;color:#8a777e}.benefits{padding:24px 4px 27px;gap:20px;color:#685861;font-size:10px;letter-spacing:.04em}.benefits span{flex:1;border-right:1px solid #eee3e5;justify-content:center}.benefits span:last-child{border:0}.benefits b{font-size:22px;color:var(--gold)}
+.shop-layout{grid-template-columns:175px minmax(0,1fr) 265px;gap:22px}.shop-layout.without-filters{grid-template-columns:minmax(0,1fr) 265px}.filters{background:#fbf6f4;border:1px solid #f0e5e5;border-radius:12px;padding:20px 16px;min-height:unset}.filters h3{font-size:10px;letter-spacing:.14em;color:var(--plum)}.filter-group h4{font-size:11px;color:#604c57}.filter-group label{font-size:11px;color:#76666e}.filter-group input[type=checkbox],.price-range{accent-color:var(--pink)}
+.catalog-head{font-size:11px;color:#806e76;margin:4px 0 15px}.catalog-head select{border-radius:20px;padding:8px 12px;border-color:#eadde0}.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}.product{border:1px solid #eee4e5;border-radius:13px;background:#fff;box-shadow:0 6px 22px rgba(70,44,55,.045);transition:transform .22s,box-shadow .22s}.product:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(70,44,55,.11)}.product-img{height:190px;background:#f6efed}.product-img img{transition:transform .4s}.ribbon{background:var(--plum);font-size:9px;letter-spacing:.08em;padding:7px 10px}.offer-ribbon{background:var(--gold)}.product-info{padding:14px 13px 13px}.product h3{font: bold 13px Georgia,serif;color:var(--plum);margin:0 0 7px}.product p{font-size:10px;color:#8b7a81;min-height:28px}.price{font-size:15px;color:var(--pink);margin:12px 0}.add{border-radius:4px;background:#f2e3e4;color:var(--plum);padding:10px;font-size:9px;font-weight:700;letter-spacing:.08em;transition:.2s}.add:hover{background:var(--plum);color:#fff}
+.cart-panel{background:#fbf6f4;border:1px solid #f0e5e5;border-radius:13px;padding:19px 16px;top:85px}.cart-title{color:var(--plum);font-size:11px;letter-spacing:.06em}.cart-title button{color:var(--pink)}.cart-item{border-color:#eadde0}.cart-item h4{font-size:11px;color:var(--plum)}.cart-item strong{color:var(--pink)}.qty button{border-color:#e4d4d9;color:var(--plum)}.checkout{background:var(--plum);border-radius:4px;padding:12px;font-size:10px;letter-spacing:.08em}.checkout:hover{background:var(--pink)}.continue{border-radius:4px;border-color:#d8b8c0;color:var(--plum);font-size:10px}.payment{background:#fffdfc;border:1px solid #f0e5e5}.payment h3{letter-spacing:.12em;color:var(--plum)}
+.howto{margin:46px 0 20px;background:#f8efed;border:1px solid #f0e3e3;border-radius:14px;padding:24px}.howto h2{font:normal 19px Georgia,serif;color:var(--plum)}.howto>p{font-size:11px}.steps{gap:18px}.step{font-size:10px;color:#77666e}.step .big{color:var(--pink)}.step b{color:var(--plum);font-size:11px}
+.checkout-section{background:#fbf6f4;border:1px solid #f0e5e5;border-radius:14px;padding:25px 28px}.checkout-section h2{font:normal 19px Georgia,serif;color:var(--plum)}.secure-note{font-size:11px}.field label{font-size:10px;color:#6f5c66}.field input,.field select,.field textarea{border-color:#e8dadd;border-radius:5px;padding:10px;font-size:11px}.continue-row button{background:var(--plum);border-radius:4px;font-size:10px;letter-spacing:.08em}.continue-row button:hover{background:var(--pink)}.process h3{color:var(--plum);letter-spacing:.1em}.process-item{font-size:10px;color:#77666e}.process-item span{background:#ead7dc;color:var(--plum)}
+.service-strip{background:#fff9f7;border:1px solid #f0e5e5;border-radius:12px;padding:22px 3%;margin:24px 0}.service .symbol{color:var(--pink)}.service b{font-size:9px;letter-spacing:.08em;color:var(--plum)}.service small{font-size:9px;color:#88777e}
+footer{background:#f8f1ef;margin-top:35px;padding:35px 5% 0}.footer-logo{color:var(--plum)}footer h3{color:var(--plum);letter-spacing:.08em}footer p,footer li{color:#796971}.subscribe input{border-color:#e7d8dc}.subscribe button{background:var(--plum)}.socials{color:var(--pink)}.copyright{background:#ead9dd;color:#654c58}
+.toast{background:var(--plum);border-radius:5px}
+@media(max-width:1050px){.shop-layout{grid-template-columns:165px minmax(0,1fr)}.shop-layout.without-filters{grid-template-columns:minmax(0,1fr)}.hero-art{right:4%;opacity:.8}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.header{grid-template-columns:1fr auto;padding:16px 14px;gap:12px}.logo{font-size:28px}.header-actions{gap:12px}nav{justify-content:flex-start;gap:25px}.briash-hero{min-height:300px;margin:17px 0 25px;padding:35px 24px;border-radius:15px}.hero-copy{max-width:75%}.hero-copy h1{font-size:34px}.hero-copy p{font-size:11px}.hero-art{right:-90px;opacity:.33;transform:translateY(-50%) scale(.9)}.hero-side-label{display:none}.hero-cta{font-size:8px;padding:12px}.hero-note{max-width:220px;line-height:1.5}.benefits{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.benefits span{justify-content:flex-start;border:0}.shop-layout,.shop-layout.without-filters{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-img{height:145px}.cart-panel{top:auto}.howto{margin:28px 0 15px;padding:18px}.steps{grid-template-columns:repeat(2,1fr)}.checkout-section{padding:18px 14px}.service-strip{margin-top:16px}.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:380px){.hero-copy{max-width:100%}.hero-art{right:-135px;opacity:.2}.hero-copy h1{font-size:30px}.product-img{height:125px}}
+
+</style>
+</head>
+<body>
+<div class="topbar"><span>🚚 ENVÍOS A TODO EL PAÍS</span><i class="sep"></i><span>▣ PAGO CONTRA ENTREGA</span><i class="sep"></i><span>♧ COMPRA 100% SEGURA</span><span>💗 Tu belleza, tu estilo, tu mundo en un solo lugar.</span></div>
+<header class="header">
+  <a class="logo" href="#"><span class="crown">♛</span>BRIASH<small>MULTICOMERCIO</small></a>
+  <form class="search" id="searchForm"><input id="searchInput" placeholder="¿Qué producto estás buscando?" aria-label="Buscar productos"><button type="submit" aria-label="Buscar">⌕</button></form>
+  <div class="header-actions"><a class="action" href="#datos"><span class="ico">♙</span>Mi cuenta</a><a class="action" href="#carrito"><span class="ico">🛒</span><span class="cart-count" id="cartCount">0</span> Carrito</a></div>
+</header>
+<nav id="categoryNav"><a href="#catalogo" data-category="Todos">INICIO</a><a href="#catalogo" data-category="Cabello">CABELLO</a><a href="#catalogo" data-category="Maquillaje">MAQUILLAJE</a><a href="#catalogo" data-category="Ropa">ROPA</a><a href="#catalogo" data-category="Accesorios">ACCESORIOS</a><a href="#catalogo" data-category="Perritos">PERRITOS 🐾</a><a href="#catalogo" data-category="Perfumes">PERFUMES</a><a href="#catalogo" data-category="Ofertas">OFERTAS 🔥</a></nav>
+<main>
+
+<section class="briash-hero" aria-label="Bienvenida a BRIASH">
+  <div class="hero-copy">
+    <span class="hero-kicker">BRIASH MULTICOMERCIO · TU ESPACIO FAVORITO</span>
+    <h1>Pequeños detalles,<br><em>grandes momentos.</em></h1>
+    <p>Descubre belleza, moda, accesorios y mucho más en un solo lugar.</p>
+    <a class="hero-cta" href="#catalogo">EXPLORAR COLECCIÓN <span>→</span></a>
+    <div class="hero-note"><span>✦</span> Encuentra algo especial para ti y los que más quieres.</div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-seal">B<span>✦</span></div><div class="hero-sticker sticker-top">BEAUTY<br>& STYLE</div><div class="hero-sticker sticker-bottom">MADE<br>FOR YOU ♡</div></div>
+  <div class="hero-side-label">ESTILO · CUIDADO · DETALLES</div>
+</section>
+  <div class="crumb" id="breadcrumb">⌂　/　Inicio　/　Todos los productos</div>
+  <div class="page-heading"><h1 id="pageTitle">Todos los productos</h1><p id="pageSubtitle">Encuentra tus favoritos de belleza, moda y estilo de vida.</p></div>
+  <div class="benefits"><span><b>♧</b> Productos seleccionados</span><span><b>♧</b> Estilo para cada día</span><span><b>♡</b> Detalles que enamoran</span><span><b>♙</b> Compra fácil y segura</span></div>
+  <div class="shop-layout">
+    <aside class="filters">
+      <h3>FILTRAR POR <button type="button" id="resetFilters" style="float:right;border:0;background:none;color:var(--pink);cursor:pointer;font-size:10px">Limpiar</button></h3>
+      <div class="filter-group"><h4>Tipo de cabello <span>⌃</span></h4>
+        <label><input type="checkbox" class="filter" value="Liso"> Liso</label><label><input type="checkbox" class="filter" value="Ondulado"> Ondulado</label><label><input type="checkbox" class="filter" value="Rizado"> Rizado</label><label><input type="checkbox" class="filter" value="Seco"> Seco</label><label><input type="checkbox" class="filter" value="Graso"> Graso</label><label><input type="checkbox" class="filter" value="Dañado"> Dañado</label>
+      </div>
+      <div class="filter-group"><h4>Beneficio <span>⌃</span></h4>
+        <label><input type="checkbox" class="benefit-filter" value="Hidratación"> Hidratación</label><label><input type="checkbox" class="benefit-filter" value="Reconstrucción"> Reconstrucción</label><label><input type="checkbox" class="benefit-filter" value="Brillo"> Brillo</label><label><input type="checkbox" class="benefit-filter" value="Anti-frizz"> Anti-frizz</label><label><input type="checkbox" class="benefit-filter" value="Crecimiento"> Crecimiento</label>
+      </div>
+      <div class="filter-group"><h4>Precio</h4><input id="priceRange" class="price-range" type="range" min="0" max="30" value="30"><div class="price-labels"><span>$0</span><span id="priceValue">$30</span></div></div>
+    </aside>
+    <section id="catalogo">
+      <div class="catalog-head"><label>Ordenar por: <select id="sortSelect"><option value="popular">Más vendidos</option><option value="low">Menor precio</option><option value="high">Mayor precio</option><option value="az">Nombre A-Z</option></select></label><span id="productCount">21 productos</span></div>
+      <div class="products" id="products"></div>
+    </section>
+    <aside class="cart-panel" id="carrito">
+      <div class="cart-title">TU PEDIDO (<span id="cartTitleCount">0</span>) <button id="clearCart">Vaciar</button></div>
+      <div class="cart-items" id="cartItems"><div class="empty">Tu carrito está vacío 💗</div></div>
+      <div>
+        <div class="totals"><div><span>Subtotal</span><strong id="subtotal">$0.00</strong></div><div><span>Envío</span><small>Se confirma según tu ubicación</small></div><div class="grand"><span>Total</span><strong id="total">$0.00</strong></div></div>
+        <button class="checkout" id="checkoutBtn">Finalizar pedido　♙</button><button class="continue" onclick="document.querySelector('#catalogo').scrollIntoView({behavior:'smooth'})">〈 Seguir comprando</button>
+        <div class="payment"><h3>FORMAS DE PAGO</h3><p>🚚　<b>Contra entrega</b><br>　　 Paga cuando recibas tu pedido</p><p>♧　<b>Transferencia bancaria</b><br>　　 Pago seguro y confirmado</p><p>▤　<b>Tarjeta de crédito / débito</b><br>　　 Visa, Mastercard y más</p><div class="cards">VISA　🔴🔵　▰</div></div>
+      </div>
+    </aside>
+  </div>
+  <section class="howto"><h2>¿CÓMO REALIZAR TU PEDIDO?</h2><p>Es muy fácil y seguro</p><div class="steps"><div class="step"><div class="big">🛒</div><b>Elige tus productos</b>Agrega al carrito<br>lo que más te guste.</div><div class="step"><div class="big">➜ 📋</div><b>Revisa tu pedido</b>Verifica los productos<br>y cantidades.</div><div class="step"><div class="big">▤</div><b>Completa tus datos</b>Llena el formulario<br>con tu información.</div><div class="step"><div class="big">🚚</div><b>Elige el método<br>de envío y pago</b>Escoge la opción que<br>más te convenga.</div><div class="step"><div class="big">💝</div><b>¡Listo! Recibe tu pedido</b>Te contactaremos para<br>confirmar tu pedido.</div></div></section>
+  <section class="checkout-section" id="datos">
+    <div><h2>1. COMPLETA TUS DATOS</h2><div class="secure-note">Tus datos están seguros con nosotros 🔒</div>
+      <form id="orderForm"><div class="form-grid">
+        <div class="field"><label>Nombre completo</label><input required name="nombre" autocomplete="name" placeholder="Escribe tu nombre completo"></div>
+        <div class="field"><label>Teléfono / WhatsApp</label><input required name="telefono" autocomplete="tel" type="tel" inputmode="numeric" pattern="09[0-9]{8}" maxlength="10" title="Escribe un número celular ecuatoriano de 10 dígitos que empiece por 09" placeholder="Ej: 0991234567"></div>
+        <div class="field"><label>Correo electrónico (opcional)</label><input name="correo" autocomplete="email" type="email" placeholder="tu@correo.com"></div>
+        <div class="field"><label>Provincia</label><select required name="provincia"><option value="">Selecciona tu provincia</option><option>Guayas</option><option>Pichincha</option><option>Azuay</option><option>Los Ríos</option><option>Manabí</option><option>El Oro</option><option>Otra</option></select></div>
+        <div class="field"><label>Ciudad / Cantón</label><input required name="ciudad" autocomplete="address-level2" placeholder="Selecciona tu ciudad"></div>
+        <div class="field"><label>Dirección exacta</label><input required name="direccion" autocomplete="street-address" placeholder="Ej: Calle principal, referencia, casa color blanco"></div>
+        <div class="field full"><label>Referencia adicional (opcional)</label><textarea name="referencia" placeholder="Ej: Frente al parque, casa con reja negra, etc."></textarea></div>
+        <div class="field full"><label>Método de envío</label><select name="envio" required><option value="Entrega a domicilio">Entrega a domicilio</option><option value="Retiro coordinado">Retiro coordinado</option></select></div>
+        <div class="field full"><label>Método de pago</label><select name="pago"><option>Contra entrega</option><option>Transferencia bancaria</option><option>Tarjeta de crédito / débito (simulación)</option></select></div>
+        <div class="field full continue-row"><button type="submit">Continuar　➜</button></div>
+      </div></form>
+    </div>
+    <aside class="process"><h3>TU PROCESO DE COMPRA</h3><div class="process-item"><span>1</span><div><b>Datos personales</b>Completa tu información</div></div><div class="process-item"><span>2</span><div><b>Método de envío</b>Elige cómo quieres recibir tu pedido</div></div><div class="process-item"><span>3</span><div><b>Método de pago</b>Selecciona tu forma de pago</div></div><div class="process-item"><span>4</span><div><b>Confirmación</b>Revisa y confirma tu pedido</div></div></aside>
+  </section>
+  <div class="service-strip"><div class="service"><span class="symbol">🚚</span><div><b>ENVÍOS RÁPIDOS</b><small>A todo el país</small></div></div><div class="service"><span class="symbol">♢</span><div><b>PAGO SEGURO</b><small>Tus pagos están protegidos</small></div></div><div class="service"><span class="symbol">▤</span><div><b>PAGO CONTRA ENTREGA</b><small>Paga al recibir tu pedido</small></div></div><div class="service"><span class="symbol">♧</span><div><b>ATENCIÓN PERSONALIZADA</b><small>Estamos para ayudarte</small></div></div></div>
+</main>
+<footer><div class="footer-grid"><div><div class="footer-logo">♛ BRIASH<small>MULTICOMERCIO</small></div><p>Todo lo que amas,<br>en un solo lugar.</p><div class="socials">◎ f ♪ ◉</div></div><div><h3>SUSCRÍBETE Y RECIBE OFERTAS</h3><p>exclusivas y novedades</p><form class="subscribe" id="subscribeForm"><input type="email" required placeholder="Tu correo electrónico"><button type="submit">Suscribirme</button></form><p>Acepto términos y condiciones y políticas de privacidad.</p></div><div><h3>CATEGORÍAS</h3><ul><li>Productos Capilares</li><li>Maquillajes</li><li>Ropa</li><li>Accesorios</li><li>Cosas para Perritos</li><li>Hogar y más</li><li>Perfumes</li><li>Ofertas Especiales</li></ul></div><div><h3>INFORMACIÓN</h3><ul><li>Sobre Nosotros</li><li>Preguntas Frecuentes</li><li>Políticas de Envío</li><li>Cambios y Devoluciones</li><li>Términos y Condiciones</li><li>Política de Privacidad</li><li>Contacto</li></ul></div><div><h3>CONTÁCTANOS</h3><p>♧　099 123 4567</p><p>✉　hola@briash.com</p><p>◷　Lunes a Sábado<br>　　 9:00 am - 6:00 pm</p></div></div><div class="copyright"><span>© 2026 BRIASH Multicomercio. Todos los derechos reservados.</span><span>💗 Diseñado con amor para ti</span></div></footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+
+const productsData = [
+{id:1,name:"Kit Hidratación Profunda",desc:"Para cabello seco y dañado",price:19.99,category:"Cabello",types:["Seco","Dañado","Ondulado"],benefits:["Hidratación","Brillo"],tag:"Más vendido",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:2,name:"Kit Control Frizz",desc:"Suavidad y control para tu cabello",price:16.99,category:"Cabello",types:["Ondulado","Rizado","Seco"],benefits:["Anti-frizz","Brillo"],img:"https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=800&q=85"},
+{id:3,name:"Serum Reparador",desc:"Brillo y cuidado todos los días",price:10.99,category:"Cabello",types:["Liso","Ondulado"],benefits:["Reconstrucción","Brillo"],img:"https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:4,name:"Labial Rosado Velvet",desc:"Color suave con acabado aterciopelado",price:5.99,category:"Maquillaje",types:[],benefits:[],img:"https://images.unsplash.com/photo-1586495777744-4413f21062fa?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:5,name:"Máscara de Pestañas",desc:"Define y da volumen a tus pestañas",price:6.50,category:"Maquillaje",types:[],benefits:[],img:"https://images.unsplash.com/photo-1631214540242-7c6c2e3b2f2b?auto=format&fit=crop&w=800&q=85"},
+{id:6,name:"Paleta de Sombras Nude",desc:"Tonos neutros para looks de día y noche",price:12.99,category:"Maquillaje",types:[],benefits:[],img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=85"},
+{id:7,name:"Blusa Casual",desc:"Blusa ligera para combinar a tu gusto",price:14.99,category:"Ropa",types:[],benefits:[],img:"https://images.unsplash.com/photo-1564257577-0a3d4b7b3b7d?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:8,name:"Camiseta Básica",desc:"Cómoda, versátil y perfecta para diario",price:9.99,category:"Ropa",types:[],benefits:[],img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85"},
+{id:9,name:"Cárdigan Suave",desc:"Una capa ligera para un look aesthetic",price:21.99,category:"Ropa",types:[],benefits:[],img:"https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=800&q=85"},
+{id:10,name:"Aretes Florales",desc:"Un detalle delicado para cualquier ocasión",price:4.99,category:"Accesorios",types:[],benefits:[],img:"https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:11,name:"Bolso Mini",desc:"Bolso compacto para llevar tus esenciales",price:18.99,category:"Accesorios",types:[],benefits:[],img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=85"},
+{id:12,name:"Pinza para Cabello",desc:"Accesorio práctico con estilo minimalista",price:3.99,category:"Accesorios",types:[],benefits:[],img:"https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=85"},
+{id:13,name:"Collar para Perrito",desc:"Collar ajustable y cómodo para paseos",price:7.99,category:"Perritos",types:[],benefits:[],img:"https://images.unsplash.com/photo-1589941013453-ec89f33b5e95?auto=format&fit=crop&w=800&q=85"},
+{id:14,name:"Juguete Mordedor",desc:"Diversión para tu compañero peludo",price:4.50,category:"Perritos",types:[],benefits:[],img:"https://images.unsplash.com/photo-1535294435445-d7249524ef2e?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:15,name:"Cama Acolchada",desc:"Un lugar suave para descansar",price:24.99,category:"Perritos",types:[],benefits:[],img:"https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=800&q=85"},
+{id:16,name:"Perfume Floral",desc:"Aroma delicado con notas florales",price:17.99,category:"Perfumes",types:[],benefits:[],img:"https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:17,name:"Perfume Dulce Vainilla",desc:"Una fragancia cálida para todos los días",price:21.99,category:"Perfumes",types:[],benefits:[],img:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=85"},
+{id:18,name:"Body Mist Frutal",desc:"Bruma fresca y ligera para tu rutina",price:8.99,category:"Perfumes",types:[],benefits:[],img:"https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=800&q=85"},
+{id:19,name:"Set de Maquillaje",desc:"Favoritos de belleza a precio especial",price:15.99,category:"Maquillaje",types:[],benefits:[],img:"https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:20,name:"Bolso de Temporada",desc:"Un accesorio versátil para tus outfits",price:15.99,category:"Accesorios",types:[],benefits:[],img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=85",offer:true},
+{id:21,name:"Pack de Cuidado Perruno",desc:"Accesorios básicos para consentirlo",price:12.99,category:"Perritos",types:[],benefits:[],img:"https://images.unsplash.com/photo-1551717743-49959800b1f6?auto=format&fit=crop&w=800&q=85",offer:true}
+];
+
+const $ = selector => document.querySelector(selector);
+const money = value => "$" + Number(value).toFixed(2);
+const CART_KEY = "briash_cart_v1";
+let activeCategory = "Todos";
+let cart = loadCart();
+
+function loadCart() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(saved) ? saved.filter(item =>
+      productsData.some(product => product.id === Number(item.id)) &&
+      Number.isInteger(Number(item.qty)) && Number(item.qty) > 0
+    ).map(item => ({id:Number(item.id), qty:Math.min(99,Number(item.qty))})) : [];
+  } catch (error) { return []; }
+}
+function saveCart() {
+  try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (error) {}
+}
+function notify(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("show");
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+function getFilteredProducts() {
+  const query = $("#searchInput").value.trim().toLocaleLowerCase("es");
+  const maxPrice = Number($("#priceRange").value);
+  const selectedTypes = [...document.querySelectorAll(".filter:checked")].map(input => input.value);
+  const selectedBenefits = [...document.querySelectorAll(".benefit-filter:checked")].map(input => input.value);
+
+  const result = productsData.filter(product => {
+    const matchesCategory = activeCategory === "Todos" ||
+      (activeCategory === "Ofertas" ? product.offer : product.category === activeCategory);
+    const searchable = [product.name, product.desc, product.category, ...product.types, ...product.benefits].join(" ").toLocaleLowerCase("es");
+    const matchesQuery = !query || searchable.includes(query);
+    const matchesPrice = product.price <= maxPrice;
+    const matchesType = !selectedTypes.length || selectedTypes.some(type => product.types.includes(type));
+    const matchesBenefit = !selectedBenefits.length || selectedBenefits.some(benefit => product.benefits.includes(benefit));
+    return matchesCategory && matchesQuery && matchesPrice && matchesType && matchesBenefit;
+  });
+
+  const sort = $("#sortSelect").value;
+  if (sort === "low") result.sort((a,b) => a.price-b.price);
+  else if (sort === "high") result.sort((a,b) => b.price-a.price);
+  else if (sort === "az") result.sort((a,b) => a.name.localeCompare(b.name, "es"));
+  return result;
+}
+function renderProducts() {
+  const list = getFilteredProducts();
+  const titles = {Todos:"Todos los productos",Cabello:"Cabello",Maquillaje:"Maquillaje",Ropa:"Ropa",Accesorios:"Accesorios",Perritos:"Perritos 🐾",Perfumes:"Perfumes",Ofertas:"Ofertas especiales 🔥"};
+  const subtitles = {
+    Todos:"Encuentra tus favoritos de belleza, moda y estilo de vida.",
+    Cabello:"Kits, tratamientos y productos para cuidar tu cabello.",
+    Maquillaje:"Labiales, máscaras y paletas para crear tu look.",
+    Ropa:"Prendas cómodas y bonitas para tu estilo.",
+    Accesorios:"Detalles que completan cualquier outfit.",
+    Perritos:"Accesorios y productos para consentir a tu compañero peludo.",
+    Perfumes:"Fragancias y brumas para cada ocasión.",
+    Ofertas:"Tus favoritos a precios especiales por tiempo limitado."
+  };
+  $("#pageTitle").textContent = titles[activeCategory] || titles.Todos;
+  $("#pageSubtitle").textContent = subtitles[activeCategory] || subtitles.Todos;
+  $("#breadcrumb").textContent = "⌂　/　" + (activeCategory === "Todos" ? "Inicio" : titles[activeCategory]);
+  document.querySelectorAll("#categoryNav a").forEach(link => {
+    link.style.color = link.dataset.category === activeCategory ? "#c46c77" : "";
+    link.setAttribute("aria-current", link.dataset.category === activeCategory ? "page" : "false");
+  });
+
+  const showHairFilters = activeCategory === "Cabello" || activeCategory === "Todos";
+  $(".filters").style.display = showHairFilters ? "block" : "none";
+  $(".shop-layout").classList.toggle("without-filters", !showHairFilters);
+  $("#productCount").textContent = `${list.length} producto${list.length === 1 ? "" : "s"}`;
+
+  $("#products").innerHTML = list.length ? list.map(product => `
+    <article class="product">
+      <div class="product-img">
+        <img src="${product.img}" alt="${product.name}" loading="lazy"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x450/f5e7e3/7d5d58?text=BRIASH'">
+      </div>
+      ${product.tag ? `<span class="ribbon">${product.tag}</span>` : ""}
+      ${product.offer ? '<span class="ribbon offer-ribbon">OFERTA</span>' : ""}
+      <div class="product-info">
+        <h3>${product.name}</h3><p>${product.desc}</p>
+        <div class="price">${money(product.price)} ${product.offer ? `<small class="old-price">${money(product.price+4)}</small>` : ""}</div>
+        <button class="add" type="button" onclick="addToCart(${product.id})">Añadir al carrito　🛒</button>
+      </div>
+    </article>`).join("") : '<div class="empty">No encontramos productos con esos filtros. Prueba cambiarlos. 💗</div>';
+}
+function addToCart(id) {
+  const product = productsData.find(item => item.id === Number(id));
+  if (!product) return;
+  const existing = cart.find(item => item.id === product.id);
+  if (existing) existing.qty = Math.min(99, existing.qty + 1);
+  else cart.push({id:product.id, qty:1});
+  saveCart(); renderCart(); notify("Producto añadido al carrito 💗");
+}
+function updateQty(id, value) {
+  const item = cart.find(entry => entry.id === Number(id));
+  if (!item) return;
+  const quantity = Math.max(1, Math.min(99, parseInt(value,10) || 1));
+  item.qty = quantity;
+  saveCart(); renderCart();
+}
+function removeItem(id) {
+  cart = cart.filter(item => item.id !== Number(id));
+  saveCart(); renderCart(); notify("Producto eliminado");
+}
+function renderCart() {
+  const count = cart.reduce((sum,item) => sum + item.qty, 0);
+  const subtotal = cart.reduce((sum,item) => {
+    const product = productsData.find(entry => entry.id === item.id);
+    return sum + (product ? product.price * item.qty : 0);
+  }, 0);
+  $("#cartCount").textContent = count;
+  $("#cartTitleCount").textContent = count;
+  $("#subtotal").textContent = money(subtotal);
+  $("#total").textContent = money(subtotal);
+
+  $("#cartItems").innerHTML = cart.length ? cart.map(item => {
+    const product = productsData.find(entry => entry.id === item.id);
+    return `<div class="cart-item">
+      <img src="${product.img}" alt="${product.name}" onerror="this.onerror=null;this.src='https://placehold.co/120x120/f5e7e3/7d5d58?text=BRIASH'">
+      <div><h4>${product.name}</h4><strong>${money(product.price)}</strong>
+        <div class="qty"><button type="button" aria-label="Restar" onclick="updateQty(${product.id},${item.qty-1})" ${item.qty <= 1 ? "disabled" : ""}>−</button>
+        <input aria-label="Cantidad de ${product.name}" type="number" min="1" max="99" value="${item.qty}" onchange="updateQty(${product.id},this.value)">
+        <button type="button" aria-label="Sumar" onclick="updateQty(${product.id},${item.qty+1})" ${item.qty >= 99 ? "disabled" : ""}>+</button></div>
+      </div>
+      <button class="remove" type="button" aria-label="Eliminar ${product.name}" onclick="removeItem(${product.id})">×</button>
+    </div>`;
+  }).join("") : '<div class="empty">Tu carrito está vacío 💗</div>';
+}
+function resetFilters() {
+  document.querySelectorAll(".filter,.benefit-filter").forEach(input => input.checked = false);
+  $("#priceRange").value = 30;
+  $("#priceValue").textContent = "$30";
+  $("#searchInput").value = "";
+  $("#sortSelect").value = "popular";
+  renderProducts();
+}
+function showOrderConfirmation(order) {
+  const lines = order.items.map(item => `<li>${item.qty} × ${item.name} — ${money(item.price * item.qty)}</li>`).join("");
+  const modal = document.createElement("div");
+  modal.className = "order-modal";
+  modal.setAttribute("role","dialog");
+  modal.setAttribute("aria-modal","true");
+  modal.innerHTML = `<div class="order-modal-card">
+    <button type="button" class="modal-close" aria-label="Cerrar">×</button>
+    <div class="modal-heart">♡</div><h2>¡Gracias por tu pedido!</h2>
+    <p>Tu pedido de demostración quedó registrado en este navegador.</p>
+    <p><strong>Número de pedido: ${order.number}</strong></p>
+    <ul>${lines}</ul>
+    <p><strong>Total de productos: ${money(order.subtotal)}</strong></p>
+    <p class="modal-note">Este sitio aún no envía pedidos a una tienda ni procesa pagos reales. Para recibir pedidos reales se necesita conectar un servidor y un medio de contacto comercial.</p>
+    <button type="button" class="checkout modal-done">Entendido</button>
+  </div>`;
+  document.body.appendChild(modal);
+  const close = () => modal.remove();
+  modal.querySelector(".modal-close").addEventListener("click", close);
+  modal.querySelector(".modal-done").addEventListener("click", close);
+  modal.addEventListener("click", event => { if (event.target === modal) close(); });
+}
+function handleOrderSubmit(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!cart.length) { notify("Agrega al menos un producto antes de continuar."); $("#carrito").scrollIntoView({behavior:"smooth"}); return; }
+  if (!form.reportValidity()) return;
+
+  const formData = Object.fromEntries(new FormData(form).entries());
+  const items = cart.map(item => {
+    const product = productsData.find(entry => entry.id === item.id);
+    return {id:product.id, name:product.name, price:product.price, qty:item.qty};
+  });
+  const subtotal = items.reduce((sum,item) => sum + item.price * item.qty, 0);
+  const order = {
+    number: "BR-" + Date.now().toString().slice(-8),
+    createdAt: new Date().toISOString(),
+    customer: formData,
+    items,
+    subtotal,
+    shipping: "Por confirmar"
+  };
+  try {
+    const previousOrders = JSON.parse(localStorage.getItem("briash_orders_v1") || "[]");
+    previousOrders.push(order);
+    localStorage.setItem("briash_orders_v1", JSON.stringify(previousOrders));
+  } catch (error) {
+    notify("No se pudo guardar el pedido en este navegador.");
+  }
+  showOrderConfirmation(order);
+  cart = [];
+  saveCart();
+  renderCart();
+  form.reset();
+}
+function initStore() {
+  $("#searchForm").addEventListener("submit", event => {
+    event.preventDefault(); renderProducts(); $("#catalogo").scrollIntoView({behavior:"smooth"});
+  });
+  $("#searchInput").addEventListener("input", renderProducts);
+  $("#sortSelect").addEventListener("change", renderProducts);
+  document.querySelectorAll(".filter,.benefit-filter").forEach(input => input.addEventListener("change", renderProducts));
+  $("#priceRange").addEventListener("input", () => {
+    $("#priceValue").textContent = "$" + $("#priceRange").value;
+    renderProducts();
+  });
+  $("#resetFilters").addEventListener("click", resetFilters);
+  $("#clearCart").addEventListener("click", () => {
+    if (!cart.length) { notify("El carrito ya está vacío."); return; }
+    cart = []; saveCart(); renderCart(); notify("Carrito vaciado");
+  });
+  $("#checkoutBtn").addEventListener("click", () => {
+    if (!cart.length) { notify("Agrega al menos un producto primero."); return; }
+    $("#datos").scrollIntoView({behavior:"smooth"});
+    notify("Completa tus datos para registrar el pedido.");
+  });
+  $("#orderForm").addEventListener("submit", handleOrderSubmit);
+  $("#subscribeForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const email = event.currentTarget.querySelector('input[type="email"]').value;
+    if (!email) return;
+    notify("¡Gracias por suscribirte! 💗 (demostración)");
+    event.currentTarget.reset();
+  });
+  document.querySelectorAll("#categoryNav a").forEach(link => {
+    link.addEventListener("click", () => {
+      activeCategory = link.dataset.category;
+      document.querySelectorAll(".filter,.benefit-filter").forEach(input => input.checked = false);
+      $("#searchInput").value = "";
+      $("#priceRange").value = 30;
+      $("#priceValue").textContent = "$30";
+      renderProducts();
+    });
+  });
+  renderProducts();
+  renderCart();
+}
+document.addEventListener("DOMContentLoaded", initStore);
+</script>
+</body>
+</html>
